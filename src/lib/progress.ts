@@ -18,6 +18,13 @@ export interface Progress {
   lastPlayed: number
   items: Record<number, ItemStat>
   settings: { sound: boolean }
+  course?: {
+    lesson: number
+    stop: number
+    visited: number[]
+    queue?: number[]
+    completed: number[]
+  }
 }
 
 const KEY = 'krgeo.v1'
@@ -68,6 +75,7 @@ export function save(p: Progress) {
 
 /** Wipe everything except the user's settings (e.g. sound). Mutates in place. */
 export function resetAllInPlace(p: Progress) {
+  delete p.course
   p.xp = 0
   p.totalAnswered = 0
   p.totalCorrect = 0
@@ -114,7 +122,7 @@ export function rankFor(level: number) {
   return { ko: RANKS[i], en: RANKS_EN[i] }
 }
 
-export function recordAnswer(p: Progress, id: number, correct: boolean, gained: number) {
+export function recordAnswer(p: Progress, id: number, correct: boolean, gained: number, source: 'quiz' | 'lesson' = 'quiz') {
   const s = statOf(p, id)
   const next: ItemStat = {
     box: correct ? Math.min(MAX_BOX, s.box + 1) : Math.max(0, s.box - 1),
@@ -124,8 +132,11 @@ export function recordAnswer(p: Progress, id: number, correct: boolean, gained: 
     lastSeen: Date.now(),
   }
   p.items[id] = next
-  p.totalAnswered++
-  if (correct) p.totalCorrect++
+  // Guided retries feed mastery without inflating quiz accuracy.
+  if (source === 'quiz') {
+    p.totalAnswered++
+    if (correct) p.totalCorrect++
+  }
   p.xp += gained
   p.lastPlayed = Date.now()
   return next

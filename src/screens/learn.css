@@ -1,0 +1,138 @@
+.guide {
+  --navy: #193946;
+  --rust: #b64220;
+  --cream: #fffcf4;
+  --sea: #b6dce0;
+  --line: #19394630;
+  background: #f6f3e9;
+  color: var(--navy);
+  flex: 1;
+  position: relative;
+  padding: 0 max(5vw, (100vw - 1130px) / 2);
+  font-size: 17px;
+}
+.guide button { transition: background .16s, color .16s, transform .16s }
+.guide button:focus-visible { outline: 3px solid #b64220; outline-offset: 3px }
+.guide-head, .guide-brand, .guide-head nav, .lesson-heading, .catalog-button,
+.stop-head, .hangul, .guide .primary, .guide footer, .lesson-list > div, .lesson-list > button {
+  display: flex;
+  align-items: center;
+}
+.guide-head { height: 84px; border-bottom: 1px solid var(--line); gap: 40px }
+.guide-brand { gap: 12px; font: bold 26px Georgia,serif; letter-spacing: -.8px; margin-right: auto }
+.guide-head nav { gap: 34px; height: 100% }
+.guide-head nav button { font-size: 16px; font-weight: 600; height: 100%; position: relative }
+.guide-head nav button[aria-current], .guide-head nav button:hover, .guide footer button:hover { color: var(--rust) }
+.guide-head nav button[aria-current]::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; background: currentColor }
+.guide-sound, .guide .voice { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); flex-shrink: 0 }
+.lesson-heading, .stop-head, .guide .primary, .guide footer, .lesson-list > div { justify-content: space-between }
+.lesson-heading { margin: clamp(24px,4vh,48px) 0 24px; gap: 14px; align-items: end }
+.kicker { font: bold 12px var(--mono); color: var(--rust); letter-spacing: .13em; text-transform: uppercase }
+.guide h1, .guide h2 { font-family: Georgia,serif; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance }
+.guide h1 { margin-top: 8px; font-size: clamp(34px,3.7vw,53px) }
+.catalog-button { gap: 10px; border: 1px solid #19394655; border-radius: 30px; font-weight: 600; font-size: 15px; padding: 11px 18px; white-space: nowrap; margin-bottom: 3px }
+.catalog-button:hover, .guide-sound:hover, .guide .voice:hover, .answers button:hover { background: #e2eddf }
+.spread { display: grid; grid-template-columns: 55fr 45fr; border-radius: 22px; overflow: hidden; background: var(--cream); box-shadow: 0 1px 3px #243c3828, 0 14px 32px -18px #243c3840 }
+.guide-map {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--sea);
+  background-image: linear-gradient(#ffffff45 1px,transparent 1px),linear-gradient(90deg,#ffffff45 1px,transparent 1px);
+  background-size: 54px 54px;
+  display: grid;
+  place-items: center;
+  min-height: clamp(520px,65vh,620px);
+  container-type: size;
+}
+.trip { position: absolute; width: min(100cqw,107cqh); aspect-ratio: 640/598 }
+.terrain { width: 118.75%; position: absolute; top: 0; left: 0; clip-path: inset(0 13% 0 0); filter: saturate(.92) drop-shadow(0 2px 1px #34677966) }
+.route { width: 100%; position: absolute; inset: 0 }
+.north { position: absolute; top: 5%; right: 6%; font: bold 14px Georgia,serif; display: grid; justify-items: center; gap: 4px }
+.ocean { position: absolute; color: #376775; font: italic clamp(14px,3.3cqw,20px) Georgia,serif; letter-spacing: .04em }
+.west { top: 47%; left: 6% }
+.east { top: 29%; right: 3% }
+.pin { position: absolute; display: grid; place-items: center; transform: translate(-50%,-50%); height: 46px; width: 46px; border-radius: 50% }
+.pin0 { left: 39%; top: 23.2% }
+.pin1 { left: 72.7%; top: 62.9% }
+.pin2 { left: 32.4%; top: 93.5% }
+.pin b { display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: white; border: 3px solid white; box-shadow: 0 1px 5px #142a3599; width: 22px; height: 22px; font-size: 17px }
+.pin b:not(:empty) { width: 38px; height: 38px }
+.pin.current b, .pin:enabled:hover b { background: #d94820; box-shadow: 0 0 0 7px #e758343d,0 1px 5px #142a3599 }
+.pin span { position: absolute; bottom: 40px; background: var(--cream); font-size: clamp(13px,3cqw,18px); border-radius: 7px; padding: 5px 12px; font-weight: 700; box-shadow: 0 2px 5px #102c4433 }
+.pin.current span, .pin:enabled:hover span { background: var(--rust); color: white }
+.pin1 span, .pin2 span { bottom: auto; left: 41px }
+.locator-button { position: absolute; inset: 0; cursor: zoom-in; display: grid; place-items: center }
+.locator-button[aria-pressed=true] { cursor: zoom-out }
+.guide .locator-button:focus-visible { outline-offset: -4px }
+.locator-button span { position: absolute; left: 12px; top: 12px; background: var(--cream); width: 34px; height: 34px; border-radius: 50%; font: 23px/34px var(--body); box-shadow: 0 1px 4px #15394c22 }
+.locator { position: absolute; inset: 0; width: 100%; height: 100%; padding: 3%; object-fit: contain; filter: drop-shadow(0 1px 1px #15394c55) }
+.guide-page { padding: clamp(25px,3.2vw,48px); display: flex; flex-direction: column; gap: 16px; min-width: 0; justify-content: center }
+.postcard { width: 100%; border-radius: 12px; margin-bottom: 4px }
+.stop-dots { display: flex }
+.stop-dots button { height: 28px; padding: 0 3px }
+.stop-dots button::after { content: ''; display: block; width: 23px; height: 5px; border-radius: 6px; background: #e2ded2 }
+.stop-dots .seen::after { background: #88aaa0 }
+.stop-dots button[aria-current]::after, .stop-dots button:hover::after { background: #d85732 }
+.guide-page h2 { font-size: clamp(34px,3.6vw,52px); overflow-wrap: anywhere }
+.stop-head + h2 { margin-top: -9px }
+.hangul { gap: 12px; color: #365954; font: 600 20px var(--body); margin-top: -8px }
+.guide .voice { width: 36px; height: 36px; background: #e5eee5; border: none }
+.guide .voice:hover { background: #cddfce }
+.guide-page p { line-height: 1.55; color: #344d52; font-size: clamp(17px,1.4vw,20px); text-wrap: pretty }
+.guide .primary { background: #174e49; color: white; font-weight: 650; font-size: 17px; padding: 16px 22px; border-radius: 12px; margin-top: auto; text-align: left; gap: 10px }
+.guide .primary:hover { background: #103b37 }
+.guide .primary span { font-size: 26px; line-height: 1 }
+.guide footer { font-size: 14px; color: #51666a; padding: 22px 0 32px }
+.guide footer button { font-size: inherit }
+.answers { display: grid; gap: 9px }
+.answers button, .guide .hint, .guide .cue { text-align: left; border-radius: 10px; border: 1px solid var(--line); font-size: 17px; font-weight: 600; padding: 14px }
+.guide .hint, .guide .cue { background: #f6eed7; color: #704721 }
+.guide .cue { font-weight: 400; line-height: 1.4 }
+.guide .study-again { text-decoration: underline; font-size: 15px; padding: 10px }
+.lesson-list { color: inherit; background: var(--cream); border: none; border-radius: 18px; margin: auto; width: min(510px,92vw); max-height: 80dvh }
+.lesson-list::backdrop { background: #09273588 }
+.lesson-list > div { padding: 18px 24px; position: sticky; top: 0; background: var(--cream) }
+.lesson-list > div button { font-size: 30px; width: 40px }
+.lesson-list > button { width: 100%; padding: 16px 24px; gap: 18px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 600; text-align: left }
+.lesson-list > button:hover, .lesson-list > button[aria-current] { background: #e7efe4 }
+.lesson-list > button span { color: var(--rust); font: bold 16px var(--mono) }
+.lesson-list small { display: block; font-weight: 400; margin-top: 5px }
+@media(max-width: 850px) {
+  .guide { padding: 0 4vw }
+  .guide-head { gap: 22px }
+  .guide-head nav { gap: 18px }
+  .spread { grid-template-columns: 1fr 1fr }
+  .guide-page { padding: 22px; gap: 13px }
+}
+@media(max-width: 700px) {
+  .guide-head { height: 62px; gap: 14px }
+  .guide-brand { font-size: 0; gap: 0 }
+  .guide-brand svg { width: 37px }
+  .guide-head nav { gap: 16px }
+  .guide-head nav button { font-size: 15px }
+  .guide-sound { width: 35px; height: 35px }
+  .lesson-heading { margin: 18px 0 14px; position: relative; display: block }
+  .guide h1 { font-size: 29px; margin-top: 14px }
+  .catalog-button { position: absolute; top: -8px; right: 0; font-size: 13px; padding: 5px 10px; gap: 5px }
+  .spread { display: flex; flex-direction: column; border-radius: 16px }
+  .guide-map { min-height: 0; height: clamp(265px,38svh,390px) }
+  .postcard { display: none }
+  .guide-page { padding: 16px 20px 20px; gap: 12px }
+  .guide-page h2 { font-size: 32px }
+  .guide-page p, .guide .cue { font-size: 16px; line-height: 1.42 }
+  .guide .primary { padding: 13px 17px }
+  .guide footer { font-size: 12px; padding: 16px 0 }
+  .ocean { font-size: 13px }
+  .west { left: 3% }
+  .east { right: 1% }
+  .pin span { font-size: 13px; padding: 4px 8px }
+  .pin0 span { bottom: 38px }
+  .north { right: 4%; font-size: 12px }
+}
+.compare { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 8px }
+.compare small { width: 100%; color: #51666a; margin-bottom: 2px }
+.compare button { font-size: 15px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 20px }
+.compare button:hover { background: #e5eee5 }
+.compare button[aria-pressed=true] { background: var(--navy); color: white }
+.map-caption { position: absolute; bottom: 12px; background: var(--cream); border-radius: 8px; padding: 6px 10px; font-weight: 600; font-size: 14px; box-shadow: 0 2px 6px #19394625 }
+.locator-button:has(+ .map-caption) .locator { padding-bottom: 54px }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { ContourBg } from './components/ContourBg'
+import { Learn } from './screens/Learn'
 import { Home } from './screens/Home'
 import { Setup } from './screens/Setup'
 import { Play, type RoundResult } from './screens/Play'
@@ -17,6 +18,7 @@ import { modeById, type ModeId } from './modes'
 
 type Screen =
   | { name: 'home' }
+  | { name: 'practice' }
   | { name: 'setup'; mode: ModeId }
   | { name: 'play'; mode: ModeId; questions: Question[] }
   | { name: 'results'; mode: ModeId; result: RoundResult }
@@ -70,6 +72,7 @@ export function App() {
   const go = useMemo(
     () => ({
       home: () => setScreen({ name: 'home' }),
+      practice: () => setScreen({ name: 'practice' }),
       setup: (mode: ModeId) => setScreen({ name: 'setup', mode }),
       atlas: () => setScreen({ name: 'atlas' }),
       credits: () => setScreen({ name: 'credits' }),
@@ -82,7 +85,11 @@ export function App() {
       <ContourBg />
       <AnimatePresence mode="wait">
         {screen.name === 'home' && (
-          <Home key="home" progress={progress} onMode={go.setup} onAtlas={go.atlas}
+          <Learn key="learn" progress={progress} update={update}
+            onPractice={go.practice} onAtlas={go.atlas} onCredits={go.credits} />
+        )}
+        {screen.name === 'practice' && (
+          <Home key="practice" onLearn={go.home} progress={progress} onMode={go.setup} onAtlas={go.atlas}
             onCredits={go.credits}
             onResetAll={() => update(resetAllInPlace)}
             onResetCategory={(cat) => update((p) => resetCategoryInPlace(p, cat))}
@@ -90,7 +97,7 @@ export function App() {
         )}
         {screen.name === 'setup' && (
           <Setup key="setup" mode={screen.mode} progress={progress}
-            onBack={go.home} onStart={(cats) => startRound(screen.mode, cats)} />
+            onBack={go.practice} onStart={(cats) => startRound(screen.mode, cats)} />
         )}
         {screen.name === 'play' && (
           <Play key="play" mode={screen.mode} questions={screen.questions}

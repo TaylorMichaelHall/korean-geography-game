@@ -12,8 +12,9 @@ import {
 import { sfx } from '../lib/sound'
 
 export function Home({
-  progress, onMode, onAtlas, onCredits, onResetAll, onResetCategory, onToggleSound,
+  progress, onLearn, onMode, onAtlas, onCredits, onResetAll, onResetCategory, onToggleSound,
 }: {
+  onLearn: () => void
   progress: Progress
   onMode: (m: ModeId) => void
   onAtlas: () => void
@@ -33,7 +34,7 @@ export function Home({
       <header className="home-top">
         <div className="brandline">
           <Paldo />
-          <span className="eyebrow">대한민국 · Field Survey</span>
+          <button onClick={onLearn}>← Lessons</button>
         </div>
         <div className="home-top-actions">
           <button className="sound-toggle" onClick={() => { onToggleSound(); sfx.click() }}
@@ -49,14 +50,8 @@ export function Home({
       </header>
 
       <section className="hero">
-        <motion.h1 className="hero-title" {...stagger(0)}>
-          <span className="hero-ko">한반도를</span>
-          <span className="hero-ko">측량하라</span>
-        </motion.h1>
-        <motion.p className="hero-sub" {...stagger(1)}>
-          Chart every province, district, peak and shore of Korea — by map, by
-          voice, by character. Your survey advances with every answer.
-        </motion.p>
+        <h1 className="display">Practice</h1>
+        <p className="hero-sub">Choose a quiz to test yourself across whole regions.</p>
 
         <motion.div className="surveyor card" {...stagger(2)}>
           <Ring pct={lvl.pct} size={62} stroke={6} color="var(--hwang)">

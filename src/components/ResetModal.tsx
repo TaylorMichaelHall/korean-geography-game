@@ -35,7 +35,7 @@ export function ResetModal({
         <p className="dim reset-intro">
           Progress lives only in this browser. Clearing a region group resets its mastery so
           it reads as unexplored — your overall rank and XP are kept. Resetting everything
-          wipes rank, XP and all mastery.
+          wipes lessons, rank, XP and all mastery.
         </p>
 
         <div className="reset-list">
@@ -61,13 +61,13 @@ export function ResetModal({
 
         <div className="reset-all">
           {!confirmAll ? (
-            <button className="reset-all-btn" disabled={explored.touched === 0 && progress.xp === 0}
+            <button className="reset-all-btn" disabled={explored.touched === 0 && progress.xp === 0 && !progress.course}
               onClick={() => { sfx.click(); setConfirmAll(true) }}>
               {justCleared === 'all' ? 'All progress cleared ✓' : 'Reset everything'}
             </button>
           ) : (
             <div className="reset-confirm">
-              <span className="reset-warn">Erase rank, XP and all mastery? This can’t be undone.</span>
+              <span className="reset-warn">Erase lessons, rank, XP and all mastery? This can’t be undone.</span>
               <div className="reset-confirm-actions">
                 <button className="reset-btn" onClick={() => { sfx.click(); setConfirmAll(false) }}>cancel</button>
                 <button className="reset-danger" onClick={clearAll}>Yes, reset all</button>
